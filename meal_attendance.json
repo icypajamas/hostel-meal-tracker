@@ -1,0 +1,9 @@
+[
+  { "attendance_id": 1, "student_id": 1, "meal_id": 1, "check_in_time": "2025-05-01T07:30:00" },
+  { "attendance_id": 2, "student_id": 1, "meal_id": 2, "check_in_time": "2025-05-01T13:15:00" },
+  { "attendance_id": 3, "student_id": 2, "meal_id": 1, "check_in_time": "2025-05-01T07:45:00" },
+  { "attendance_id": 4, "student_id": 5, "meal_id": 3, "check_in_time": "2025-05-01T19:00:00" },
+  { "attendance_id": 5, "student_id": 1, "meal_id": 3, "check_in_time": "2025-05-01T19:10:00" },
+  { "attendance_id": 6, "student_id": 2, "meal_id": 2, "check_in_time": "2025-05-01T13:30:00" },
+  { "attendance_id": 7, "student_id": 5, "meal_id": 4, "check_in_time": "2025-05-02T07:55:00" }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "meal_id": 1,
+    "meal_type": "Breakfast",
+    "meal_date": "2025-05-01",
+    "served_by": 3,
+    "items": [
+      { "item_name": "Paratha",  "category": "Bread" },
+      { "item_name": "Omelette", "category": "Protein" },
+      { "item_name": "Chai",     "category": "Beverage" }
+    ]
+  },
+  {
+    "meal_id": 2,
+    "meal_type": "Lunch",
+    "meal_date": "2025-05-01",
+    "served_by": 3,
+    "items": [
+      { "item_name": "Dal Chawal", "category": "Main" },
+      { "item_name": "Salad",      "category": "Side" }
+    ]
+  },
+  {
+    "meal_id": 3,
+    "meal_type": "Dinner",
+    "meal_date": "2025-05-01",
+    "served_by": 3,
+    "items": [
+      { "item_name": "Karahi",   "category": "Main" },
+      { "item_name": "Naan",     "category": "Bread" },
+      { "item_name": "Raita",    "category": "Side" }
+    ]
+  },
+  {
+    "meal_id": 4,
+    "meal_type": "Breakfast",
+    "meal_date": "2025-05-02",
+    "served_by": 3,
+    "items": [
+      { "item_name": "Halwa Puri", "category": "Bread" },
+      { "item_name": "Chai",       "category": "Beverage" }
+    ]
+  }
+]

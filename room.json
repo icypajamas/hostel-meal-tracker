@@ -1,0 +1,23 @@
+[
+  {
+    "room_id": 101,
+    "room_no": "A-101",
+    "floor_no": 1,
+    "hostel": { "name": "Boys Hostel Block-A", "gender_type": "Boys", "capacity": 100 },
+    "assigned_to": 1
+  },
+  {
+    "room_id": 102,
+    "room_no": "A-102",
+    "floor_no": 1,
+    "hostel": { "name": "Boys Hostel Block-A", "gender_type": "Boys", "capacity": 100 },
+    "assigned_to": 5
+  },
+  {
+    "room_id": 201,
+    "room_no": "B-201",
+    "floor_no": 2,
+    "hostel": { "name": "Girls Hostel Block-B", "gender_type": "Girls", "capacity": 80 },
+    "assigned_to": 2
+  }
+]

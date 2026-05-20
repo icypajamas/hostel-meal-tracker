@@ -1,0 +1,81 @@
+[
+  {
+    "person_id": 1,
+    "full_name": "Ali Raza",
+    "email": "ali@comsats.edu.pk",
+    "phone": "0300-1234567",
+    "address": { "street": "Block A", "city": "Islamabad", "zip": "44000" },
+    "dob": "2003-05-10",
+    "roles": ["Student", "StudentMonitor"],
+    "student_info": {
+      "roll_no": "FA22-BCS-001",
+      "department": "CS",
+      "semester": 3
+    },
+    "employee_info": {
+      "emp_code": "EMP-MON-01",
+      "salary": 5000,
+      "hire_date": "2024-01-10",
+      "monitor_info": { "block_assigned": "Block-A", "stipend": 5000 }
+    }
+  },
+  {
+    "person_id": 2,
+    "full_name": "Sara Khan",
+    "email": "sara@comsats.edu.pk",
+    "phone": "0311-9876543",
+    "address": { "street": "Block B", "city": "Islamabad", "zip": "44000" },
+    "dob": "2003-08-22",
+    "roles": ["Student"],
+    "student_info": {
+      "roll_no": "FA22-BCS-002",
+      "department": "CS",
+      "semester": 3
+    }
+  },
+  {
+    "person_id": 3,
+    "full_name": "Bilal Ahmed",
+    "email": "bilal@comsats.edu.pk",
+    "phone": "0321-5556677",
+    "address": { "street": "Hostel Lane", "city": "Islamabad", "zip": "44000" },
+    "dob": "1985-02-15",
+    "roles": ["Employee", "MessStaff", "HostelStaff"],
+    "employee_info": {
+      "emp_code": "EMP-001",
+      "salary": 35000,
+      "hire_date": "2018-03-01",
+      "shift": "Morning",
+      "designation": "Warden"
+    }
+  },
+  {
+    "person_id": 4,
+    "full_name": "Nadia Mir",
+    "email": "nadia@comsats.edu.pk",
+    "phone": "0333-4445566",
+    "address": { "street": "Staff Qtrs", "city": "Islamabad", "zip": "44000" },
+    "dob": "1990-11-30",
+    "roles": ["Employee", "HostelStaff"],
+    "employee_info": {
+      "emp_code": "EMP-002",
+      "salary": 28000,
+      "hire_date": "2020-06-15",
+      "designation": "Assistant Warden"
+    }
+  },
+  {
+    "person_id": 5,
+    "full_name": "Usman Tariq",
+    "email": "usman@comsats.edu.pk",
+    "phone": "0345-7778899",
+    "address": { "street": "Hostel C", "city": "Rawalpindi", "zip": "46000" },
+    "dob": "2004-01-18",
+    "roles": ["Student"],
+    "student_info": {
+      "roll_no": "FA23-BCS-010",
+      "department": "SE",
+      "semester": 1
+    }
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "complaint_id": 1,
+    "complainant_type": "Student",
+    "person_id": 1,
+    "description": "Food quality was poor during lunch on May 1st.",
+    "complaint_date": "2025-05-01",
+    "severity": "Medium"
+  },
+  {
+    "complaint_id": 2,
+    "complainant_type": "Student",
+    "person_id": 2,
+    "description": "Breakfast was served cold.",
+    "complaint_date": "2025-05-02",
+    "severity": "Low"
+  },
+  {
+    "complaint_id": 3,
+    "complainant_type": "Employee",
+    "person_id": 3,
+    "description": "Insufficient kitchen supplies for dinner service.",
+    "complaint_date": "2025-05-01",
+    "severity": "High"
+  }
+]

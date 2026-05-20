@@ -1,0 +1,193 @@
+-- ============================================
+-- 1. PERSON (Base table for all people)
+-- ============================================
+INSERT ALL
+    INTO Person VALUES (1001, 'Rahul Sharma', 'rahul.s@email.com', '9876543210', '12 MG Road', 'Mumbai', '400001', DATE '2002-03-15')
+    INTO Person VALUES (1002, 'Priya Patel', 'priya.p@email.com', '9876543211', '45 Nehru St', 'Mumbai', '400002', DATE '2002-07-22')
+    INTO Person VALUES (1003, 'Amit Kumar', 'amit.k@email.com', '9876543212', '78 Gandhi Rd', 'Delhi', '110001', DATE '2001-11-30')
+    INTO Person VALUES (1004, 'Sneha Reddy', 'sneha.r@email.com', '9876543213', '90 Lake View', 'Bangalore', '560001', DATE '2002-01-18')
+    INTO Person VALUES (1005, 'Vikram Singh', 'vikram.s@email.com', '9876543214', '34 Civil Lines', 'Delhi', '110002', DATE '2001-09-05')
+    INTO Person VALUES (1006, 'Ananya Gupta', 'ananya.g@email.com', '9876543215', '56 Park Ave', 'Mumbai', '400003', DATE '2000-04-12')
+    INTO Person VALUES (1007, 'Rohit Mehta', 'rohit.m@email.com', '9876543216', '23 Station Rd', 'Chennai', '600001', DATE '1998-08-25')
+    INTO Person VALUES (1008, 'Deepa Nair', 'deepa.n@email.com', '9876543217', '67 Temple St', 'Mumbai', '400004', DATE '1995-02-14')
+    INTO Person VALUES (1009, 'Suresh Rao', 'suresh.r@email.com', '9876543218', '89 Market Lane', 'Bangalore', '560002', DATE '1992-11-20')
+    INTO Person VALUES (1010, 'Kavita Joshi', 'kavita.j@email.com', '9876543219', '12 College Rd', 'Delhi', '110003', DATE '1997-06-30')
+    INTO Person VALUES (1011, 'Arjun Nair', 'arjun.n@email.com', '9876543220', '78 Hill View', 'Chennai', '600002', DATE '2002-12-10')
+    INTO Person VALUES (1012, 'Meera Desai', 'meera.d@email.com', '9876543221', '45 Beach Rd', 'Mumbai', '400005', DATE '2003-05-20')
+    INTO Person VALUES (1013, 'Sanjay Verma', 'sanjay.v@email.com', '9876543222', '90 Ring Rd', 'Delhi', '110004', DATE '1990-08-15')
+    INTO Person VALUES (1014, 'Pooja Shah', 'pooja.s@email.com', '9876543223', '34 Garden St', 'Ahmedabad', '380001', DATE '1996-03-22')
+    INTO Person VALUES (1015, 'Rajesh Iyer', 'rajesh.i@email.com', '9876543224', '67 Temple Ave', 'Chennai', '600003', DATE '1994-01-10')
+SELECT * FROM dual;
+
+-- ============================================
+-- 2. STUDENT (Subclass of Person)
+-- ============================================
+INSERT ALL
+    INTO Student VALUES (1001, 'CS2022001', 'Computer Science', 6)
+    INTO Student VALUES (1002, 'EE2022002', 'Electrical Engineering', 6)
+    INTO Student VALUES (1003, 'ME2022003', 'Mechanical Engineering', 4)
+    INTO Student VALUES (1004, 'CS2022004', 'Computer Science', 4)
+    INTO Student VALUES (1005, 'CE2022005', 'Civil Engineering', 8)
+    INTO Student VALUES (1011, 'EC2022006', 'Electronics', 2)
+    INTO Student VALUES (1012, 'BT2022007', 'Biotechnology', 2)
+SELECT * FROM dual;
+
+-- ============================================
+-- 3. EMPLOYEE (Subclass of Person)
+-- ============================================
+INSERT ALL
+    INTO Employee VALUES (1006, 'EMP001', 45000.00, DATE '2020-06-15')
+    INTO Employee VALUES (1007, 'EMP002', 55000.00, DATE '2019-03-20')
+    INTO Employee VALUES (1008, 'EMP003', 35000.00, DATE '2021-01-10')
+    INTO Employee VALUES (1009, 'EMP004', 65000.00, DATE '2018-07-25')
+    INTO Employee VALUES (1010, 'EMP005', 40000.00, DATE '2020-11-05')
+    INTO Employee VALUES (1013, 'EMP006', 75000.00, DATE '2015-09-30')
+    INTO Employee VALUES (1014, 'EMP007', 30000.00, DATE '2022-02-15')
+    INTO Employee VALUES (1015, 'EMP008', 50000.00, DATE '2017-04-18')
+    -- Student Monitor (must be in both Student and Employee)
+    INTO Employee VALUES (1003, 'EMP009', 5000.00, DATE '2022-08-01')  -- Stipend employee
+    INTO Employee VALUES (1005, 'EMP010', 5000.00, DATE '2023-01-15')  -- Stipend employee
+SELECT * FROM dual;
+
+-- ============================================
+-- 4. MESS STAFF (Subclass of Employee)
+-- ============================================
+INSERT ALL
+    INTO MessStaff VALUES (1008, 'Morning')
+    INTO MessStaff VALUES (1009, 'Evening')
+    INTO MessStaff VALUES (1014, 'Night')
+SELECT * FROM dual;
+
+-- ============================================
+-- 5. STUDENT MONITOR (Multiple Inheritance)
+-- ============================================
+INSERT ALL
+    INTO StudentMonitor VALUES (1003, 'Block A', 5000.00)
+    INTO StudentMonitor VALUES (1005, 'Block B', 5000.00)
+SELECT * FROM dual;
+
+-- ============================================
+-- 6. ROOM (Hostel Rooms)
+-- ============================================
+INSERT ALL
+    INTO Room VALUES (1, 'A-101', 1)
+    INTO Room VALUES (2, 'A-102', 1)
+    INTO Room VALUES (3, 'A-201', 2)
+    INTO Room VALUES (4, 'A-202', 2)
+    INTO Room VALUES (5, 'B-101', 1)
+    INTO Room VALUES (6, 'B-102', 1)
+    INTO Room VALUES (7, 'B-201', 2)
+    INTO Room VALUES (8, 'B-202', 2)
+    INTO Room VALUES (9, 'C-101', 1)
+    INTO Room VALUES (10, 'C-102', 1)
+SELECT * FROM dual;
+
+-- ============================================
+-- 7. ROOM ASSIGNMENT (1:1 with Student)
+-- ============================================
+INSERT ALL
+    INTO RoomAssignment VALUES (1, 1001, 1, DATE '2022-08-01')
+    INTO RoomAssignment VALUES (2, 1002, 2, DATE '2022-08-01')
+    INTO RoomAssignment VALUES (3, 1003, 5, DATE '2022-08-01')
+    INTO RoomAssignment VALUES (4, 1004, 6, DATE '2022-08-01')
+    INTO RoomAssignment VALUES (5, 1005, 7, DATE '2023-01-15')
+    INTO RoomAssignment VALUES (6, 1011, 3, DATE '2024-01-10')
+    INTO RoomAssignment VALUES (7, 1012, 4, DATE '2024-01-10')
+SELECT * FROM dual;
+
+-- ============================================
+-- 8. MEAL (Meals served)
+-- ============================================
+INSERT ALL
+    INTO Meal VALUES (1, 'Breakfast', DATE '2024-01-15', 1008)
+    INTO Meal VALUES (2, 'Lunch', DATE '2024-01-15', 1009)
+    INTO Meal VALUES (3, 'Dinner', DATE '2024-01-15', 1014)
+    INTO Meal VALUES (4, 'Breakfast', DATE '2024-01-16', 1008)
+    INTO Meal VALUES (5, 'Lunch', DATE '2024-01-16', 1009)
+    INTO Meal VALUES (6, 'Dinner', DATE '2024-01-16', 1014)
+    INTO Meal VALUES (7, 'Breakfast', DATE '2024-01-17', 1008)
+    INTO Meal VALUES (8, 'Lunch', DATE '2024-01-17', 1009)
+    INTO Meal VALUES (9, 'Dinner', DATE '2024-01-17', 1014)
+    INTO Meal VALUES (10, 'Breakfast', DATE '2024-01-18', NULL)  -- Unassigned meal
+SELECT * FROM dual;
+
+-- ============================================
+-- 9. MEAL ITEMS (Menu items per meal)
+-- ============================================
+INSERT ALL
+    -- Day 1 Breakfast
+    INTO MealItem VALUES (1, 1, 'Idli', 'South Indian')
+    INTO MealItem VALUES (2, 1, 'Sambar', 'South Indian')
+    INTO MealItem VALUES (3, 1, 'Tea', 'Beverage')
+    -- Day 1 Lunch
+    INTO MealItem VALUES (4, 2, 'Rice', 'Main Course')
+    INTO MealItem VALUES (5, 2, 'Dal', 'Main Course')
+    INTO MealItem VALUES (6, 2, 'Chapati', 'Bread')
+    -- Day 1 Dinner
+    INTO MealItem VALUES (7, 3, 'Paneer Curry', 'Main Course')
+    INTO MealItem VALUES (8, 3, 'Naan', 'Bread')
+    INTO MealItem VALUES (9, 3, 'Ice Cream', 'Dessert')
+    -- Day 2 Breakfast
+    INTO MealItem VALUES (10, 4, 'Dosa', 'South Indian')
+    INTO MealItem VALUES (11, 4, 'Chutney', 'Condiment')
+    INTO MealItem VALUES (12, 4, 'Coffee', 'Beverage')
+    -- Day 2 Lunch
+    INTO MealItem VALUES (13, 5, 'Biryani', 'Main Course')
+    INTO MealItem VALUES (14, 5, 'Raita', 'Side Dish')
+    INTO MealItem VALUES (15, 5, 'Salad', 'Healthy')
+    -- Day 2 Dinner
+    INTO MealItem VALUES (16, 6, 'Dal Makhani', 'Main Course')
+    INTO MealItem VALUES (17, 6, 'Rice', 'Main Course')
+    INTO MealItem VALUES (18, 6, 'Gulab Jamun', 'Dessert')
+SELECT * FROM dual;
+
+-- ============================================
+-- 10. MEAL ATTENDANCE (Student meal check-ins)
+-- ============================================
+INSERT ALL
+    -- Day 1 attendance
+    INTO MealAttendance VALUES (1, 1001, 1, TIMESTAMP '2024-01-15 07:30:00')
+    INTO MealAttendance VALUES (2, 1002, 1, TIMESTAMP '2024-01-15 07:45:00')
+    INTO MealAttendance VALUES (3, 1003, 1, TIMESTAMP '2024-01-15 08:00:00')
+    INTO MealAttendance VALUES (4, 1001, 2, TIMESTAMP '2024-01-15 12:30:00')
+    INTO MealAttendance VALUES (5, 1002, 2, TIMESTAMP '2024-01-15 12:45:00')
+    INTO MealAttendance VALUES (6, 1004, 2, TIMESTAMP '2024-01-15 13:00:00')
+    INTO MealAttendance VALUES (7, 1001, 3, TIMESTAMP '2024-01-15 19:00:00')
+    INTO MealAttendance VALUES (8, 1003, 3, TIMESTAMP '2024-01-15 19:30:00')
+    INTO MealAttendance VALUES (9, 1005, 3, TIMESTAMP '2024-01-15 20:00:00')
+    -- Day 2 attendance
+    INTO MealAttendance VALUES (10, 1001, 4, TIMESTAMP '2024-01-16 07:30:00')
+    INTO MealAttendance VALUES (11, 1003, 4, TIMESTAMP '2024-01-16 08:00:00')
+    INTO MealAttendance VALUES (12, 1002, 5, TIMESTAMP '2024-01-16 12:30:00')
+    INTO MealAttendance VALUES (13, 1004, 5, TIMESTAMP '2024-01-16 13:00:00')
+    INTO MealAttendance VALUES (14, 1001, 6, TIMESTAMP '2024-01-16 19:00:00')
+    INTO MealAttendance VALUES (15, 1005, 6, TIMESTAMP '2024-01-16 19:30:00')
+SELECT * FROM dual;
+
+-- ============================================
+-- 11. COMPLAINT (Union: Student OR Employee)
+-- ============================================
+INSERT ALL
+    -- Student complaints
+    INTO Complaint VALUES (1, 'Student', 1001, NULL, 'Room AC not working since 3 days', 
+                           DATE '2024-01-10', 'High')
+    INTO Complaint VALUES (2, 'Student', 1002, NULL, 'Mess food quality is poor', 
+                           DATE '2024-01-12', 'Medium')
+    INTO Complaint VALUES (3, 'Student', 1004, NULL, 'WiFi connectivity issues in Block B', 
+                           DATE '2024-01-15', 'Medium')
+    -- Employee complaints
+    INTO Complaint VALUES (4, 'Employee', NULL, 1008, 'Need more cleaning supplies for mess', 
+                           DATE '2024-01-08', 'Low')
+    INTO Complaint VALUES (5, 'Employee', NULL, 1009, 'Salary not credited for December', 
+                           DATE '2024-01-14', 'High')
+    INTO Complaint VALUES (6, 'Employee', NULL, 1014, 'Night shift transport not available', 
+                           DATE '2024-01-16', 'Medium')
+    -- Student Monitor complaints (they're both Student AND Employee, 
+    -- but can file as either type based on context)
+    INTO Complaint VALUES (7, 'Student', 1003, NULL, 'Library timing should be extended', 
+                           DATE '2024-01-11', 'Low')
+    INTO Complaint VALUES (8, 'Employee', NULL, 1003, 'Monitor stipend pending for January', 
+                           DATE '2024-01-17', 'High')
+SELECT * FROM dual;
+
+COMMIT;

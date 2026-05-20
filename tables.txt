@@ -1,0 +1,111 @@
+-- PERSON (superclass, multi-attribute address)
+CREATE TABLE Person (
+    person_id   NUMBER PRIMARY KEY,
+    full_name   VARCHAR2(100) NOT NULL,
+    email       VARCHAR2(100) UNIQUE,
+    phone       VARCHAR2(15),
+    street      VARCHAR2(100),
+    city        VARCHAR2(50),
+    zip         VARCHAR2(10),
+    dob         DATE
+);
+
+-- STUDENT (subclass of Person, total participation with Hostel)
+CREATE TABLE Student (
+    person_id       NUMBER PRIMARY KEY,
+    roll_no         VARCHAR2(20) UNIQUE NOT NULL,
+    department      VARCHAR2(50),
+    semester        NUMBER(2),
+    FOREIGN KEY (person_id) REFERENCES Person(person_id)
+);
+
+-- EMPLOYEE (subclass of Person)
+CREATE TABLE Employee (
+    person_id       NUMBER PRIMARY KEY,
+    emp_code        VARCHAR2(20) UNIQUE NOT NULL,
+    salary          NUMBER(10,2),
+    hire_date       DATE,
+    FOREIGN KEY (person_id) REFERENCES Person(person_id)
+);
+
+-- MESSTAFF (subclass of Employee, overlapping)
+CREATE TABLE MessStaff (
+    person_id       NUMBER PRIMARY KEY,
+    shift           VARCHAR2(20) CHECK (shift IN ('Morning','Evening','Night')),
+    FOREIGN KEY (person_id) REFERENCES Employee(person_id)
+);
+
+
+-- STUDENT MONITOR (multiple inheritance: Student + Employee)
+CREATE TABLE StudentMonitor (
+    person_id       NUMBER PRIMARY KEY,
+    block_assigned  VARCHAR2(10),
+    stipend         NUMBER(8,2),
+    FOREIGN KEY (person_id) REFERENCES Student(person_id),
+    -- also links to Employee — same person_id must exist in both
+    CONSTRAINT fk_sm_emp FOREIGN KEY (person_id) REFERENCES Employee(person_id)
+);
+
+
+-- ROOM (many side of Hostel 1-many)
+CREATE TABLE Room (
+    room_id     NUMBER PRIMARY KEY,
+    room_no     VARCHAR2(10),
+    floor_no    NUMBER
+);
+
+-- ROOM ASSIGNMENT (1-1 with Student, total participation of Student)
+CREATE TABLE RoomAssignment (
+    assignment_id   NUMBER PRIMARY KEY,
+    student_id      NUMBER UNIQUE NOT NULL,  -- UNIQUE enforces 1-1
+    room_id         NUMBER NOT NULL,
+    assigned_date   DATE,
+    FOREIGN KEY (student_id) REFERENCES Student(person_id),
+    FOREIGN KEY (room_id) REFERENCES Room(room_id)
+);
+
+-- MEAL
+CREATE TABLE Meal (
+    meal_id     NUMBER PRIMARY KEY,
+    meal_type   VARCHAR2(20) CHECK (meal_type IN ('Breakfast','Lunch','Dinner')),
+    meal_date   DATE,
+    served_by   NUMBER,  -- FK to MessStaff
+    FOREIGN KEY (served_by) REFERENCES MessStaff(person_id)
+);
+
+-- MEAL ITEM (1-many with Meal)
+CREATE TABLE MealItem (
+    item_id     NUMBER PRIMARY KEY,
+    meal_id     NUMBER NOT NULL,
+    item_name   VARCHAR2(100),
+    category    VARCHAR2(50),
+    FOREIGN KEY (meal_id) REFERENCES Meal(meal_id)
+);
+
+-- ATTENDANCE (many-to-many: Student ↔ Meal)
+CREATE TABLE MealAttendance (
+    attendance_id   NUMBER PRIMARY KEY,
+    student_id      NUMBER NOT NULL,
+    meal_id         NUMBER NOT NULL,
+    check_in_time   TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (student_id, meal_id),  -- a student logs once per meal
+    FOREIGN KEY (student_id) REFERENCES Student(person_id),
+    FOREIGN KEY (meal_id) REFERENCES Meal(meal_id)
+);
+
+
+CREATE TABLE Complaint (
+    complaint_id    NUMBER PRIMARY KEY,
+    complainant_type VARCHAR2(20) CHECK (complainant_type IN ('Student', 'Employee')),
+    student_id      NUMBER,  -- NULL if employee complained
+    employee_id     NUMBER,  -- NULL if student complained
+    description     VARCHAR2(500),
+    complaint_date  DATE,
+    severity        VARCHAR2(20) CHECK (severity IN ('Low', 'Medium', 'High')),
+    CONSTRAINT chk_complainant CHECK (
+        (complainant_type = 'Student' AND student_id IS NOT NULL AND employee_id IS NULL) OR
+        (complainant_type = 'Employee' AND student_id IS NULL AND employee_id IS NOT NULL)
+    ),
+    FOREIGN KEY (student_id) REFERENCES Student(person_id),
+    FOREIGN KEY (employee_id) REFERENCES Employee(person_id)
+);
